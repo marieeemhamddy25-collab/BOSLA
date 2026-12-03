@@ -1,0 +1,1891 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>بوصلة – BOSLA</title>
+
+    <!-- الخطوط (محتاجة إنترنت) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ألوان الهوية */
+      :root {
+        --navy: #18273e;
+        --gold: #c89b3c;
+        --beige: #ebe7de;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: var(--beige);
+        color: var(--navy);
+        font-family: "Amiri", serif;
+      }
+
+      /* الهيدر الكحلي: بوصلة على اليمين، السلوجان في النص، شعارات الجامعة على الشمال */
+      .site-header {
+        background: var(--navy);
+        border-bottom: 4px solid var(--gold);
+        padding: 12px 24px;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 16px;
+      }
+
+      /* لوجو بوصلة + الاسم (على اليمين) */
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: contain;
+        background: var(--beige);
+        display: block;
+      }
+
+      .brand-name {
+        font-family: "Aref Ruqaa", "Amiri", serif;
+        font-size: 2rem;
+        color: var(--beige);
+      }
+
+      /* السلوجان في نص الهيدر */
+      .header-slogan {
+        text-align: center;
+        font-size: clamp(2rem, 3.8vw, 2.9rem);
+        font-weight: 700;
+        color: var(--gold);
+      }
+
+      /* تحريك السلوجان ناحية الشمال (على الشاشات الكبيرة بس) */
+      @media (min-width: 801px) {
+        .header-slogan {
+          transform: translateX(-40px);
+        }
+      }
+
+      /* شعارات الجامعة التلاتة (على الشمال) */
+      .partners {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .partners img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: contain;
+        background: #ffffff;
+        display: block;
+      }
+
+      /* منتصف الصفحة */
+      .hero {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: center;
+        padding: 70px 20px;
+      }
+
+      .hero-logo {
+        width: 190px;
+        height: 190px;
+        border-radius: 50%;
+        object-fit: contain;
+        background: var(--beige);
+        border: 3px solid var(--gold);
+        margin-bottom: 20px;
+        display: block;
+      }
+
+      .hero h1 {
+        font-family: "Aref Ruqaa", "Amiri", serif;
+        font-size: clamp(2.2rem, 7vw, 3.8rem);
+        line-height: 1.4;
+        color: var(--navy);
+      }
+
+      /* الشاشات الصغيرة: السلوجان ينزل في صف لوحده تحت اللوجوهات */
+      @media (max-width: 800px) {
+        .site-header {
+          grid-template-columns: 1fr auto;
+        }
+        .header-slogan {
+          grid-column: 1 / -1;
+          order: 3;
+        }
+        .brand img,
+        .partners img {
+          width: 56px;
+          height: 56px;
+        }
+        .brand-name {
+          font-size: 1.5rem;
+        }
+        .partners,
+        .brand {
+          gap: 8px;
+        }
+      }
+
+      /* ===== الشات بوت ===== */
+      .chat {
+        width: 100%;
+        max-width: 640px;
+        margin-top: 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      /* مكان الفقاعات */
+      .chat-log {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 4px;
+      }
+
+      .msg {
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        max-width: 85%;
+      }
+
+      /* سؤال الطالب: على اليمين */
+      .msg.user {
+        align-self: flex-start;
+      }
+
+      /* رد بوصلة: على الشمال */
+      .msg.bot {
+        align-self: flex-end;
+        max-width: 92%;
+      }
+
+      .bubble {
+        padding: 12px 18px;
+        font-size: 1.15rem;
+        line-height: 1.7;
+        text-align: right;
+        border-radius: 20px;
+      }
+
+      .msg.user .bubble {
+        background: var(--navy);
+        color: var(--beige);
+        border-bottom-right-radius: 6px;
+      }
+
+      .msg.bot .bubble {
+        background: #ffffff;
+        color: var(--navy);
+        border: 2px solid var(--gold);
+        border-bottom-left-radius: 6px;
+      }
+
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: contain;
+        background: var(--beige);
+        border: 2px solid var(--gold);
+        flex-shrink: 0;
+      }
+
+      /* خانة الكتابة وزرار البحث */
+      .chat-box {
+        width: 100%;
+        display: flex;
+        gap: 10px;
+      }
+
+      .chat-box input {
+        flex: 1;
+        padding: 14px 20px;
+        font-size: 1.1rem;
+        font-family: "Amiri", serif;
+        color: var(--navy);
+        background: #ffffff;
+        border: 2px solid var(--navy);
+        border-radius: 999px;
+        outline: none;
+      }
+
+      .chat-box input:focus {
+        border-color: var(--gold);
+      }
+
+      .chat-box button {
+        padding: 14px 28px;
+        font-size: 1.1rem;
+        font-family: "Aref Ruqaa", "Amiri", serif;
+        color: var(--beige);
+        background: var(--navy);
+        border: none;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+
+      .chat-box button:hover {
+        background: var(--gold);
+        color: var(--navy);
+      }
+
+      /* وقت الرسالة تحت الفقاعة */
+      .msg-body {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+      }
+
+      .time {
+        font-size: 0.8rem;
+        color: #7a7468;
+        padding: 0 8px;
+        text-align: right;
+      }
+
+      /* شكل إجابة بوصلة: العنوان + المكان + خطوات الوصول */
+      .answer-title {
+        font-weight: 700;
+        font-size: 1.3rem;
+      }
+
+      .answer-place {
+        margin-top: 4px;
+      }
+
+      .answer-divider {
+        border-top: 1px solid #d9d2c3;
+        margin: 12px 0;
+      }
+
+      .answer-sub {
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+      }
+
+      .num {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--navy);
+        color: var(--beige);
+        font-family: Arial, sans-serif;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      /* زرار السماعة على إجابة بوصلة */
+      .answer-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .speak-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 2px solid var(--gold);
+        background: #ffffff;
+        color: var(--navy);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .speak-btn:hover {
+        background: var(--gold);
+      }
+
+      .speak-btn.speaking {
+        background: var(--navy);
+        color: var(--beige);
+      }
+      /* الخريطة 3D اللي بتظهر تحت الإجابة */
+      .answer-map svg {
+        display: block;
+        width: 100%;
+        max-width: 520px;
+        height: auto;
+        margin: 0 auto;
+      }
+
+      .replay-btn {
+        display: block;
+        margin: 10px auto 0;
+        padding: 6px 20px;
+        font-family: "Aref Ruqaa", "Amiri", serif;
+        font-size: 1rem;
+        color: var(--navy);
+        background: #ffffff;
+        border: 2px solid var(--gold);
+        border-radius: 999px;
+        cursor: pointer;
+      }
+
+      .replay-btn:hover {
+        background: var(--gold);
+      }
+
+      /* الخطوات: الخطوة الشغالة مظللة والمنتهية بتتلون */
+      .step {
+        padding: 6px 8px;
+        border-radius: 12px;
+        transition:
+          background 0.3s,
+          opacity 0.3s;
+      }
+
+      .step.active {
+        background: #f6ebcb;
+        font-weight: 700;
+      }
+
+      .step.done {
+        opacity: 0.8;
+      }
+
+      .step.done .num,
+      .step.active .num {
+        background: var(--gold);
+        color: var(--navy);
+      }
+
+      /* الرف المطلوب بيلمع، والدبوس بيظهر في الآخر */
+      .target-shelf.glow {
+        animation: glowpulse 1.4s ease-in-out infinite;
+      }
+
+      @keyframes glowpulse {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 2px #c89b3c);
+        }
+        50% {
+          filter: drop-shadow(0 0 10px #c89b3c);
+        }
+      }
+
+      .pin {
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+      }
+
+      .pin.show {
+        opacity: 1;
+        animation: pinpop 0.5s ease-out;
+      }
+
+      @keyframes pinpop {
+        0% {
+          transform: scale(0.2);
+        }
+        70% {
+          transform: scale(1.2);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      /* رقم التصنيف */
+      .answer-call {
+        margin-top: 6px;
+      }
+
+      .callno {
+        display: inline-block;
+        direction: ltr;
+        unicode-bidi: isolate;
+        padding: 0 10px;
+        font-family: Arial, sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--navy);
+        background: #f6ebcb;
+        border: 1px solid var(--gold);
+        border-radius: 8px;
+      }
+
+      /* تظليل الرف المطلوب جوه الدولاب */
+      .tier-hl {
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+
+      .tier-hl.show {
+        opacity: 1;
+      }
+      /* رسالة النظام في الشات (رصد حركة الكتاب) */
+      .notice {
+        align-self: center;
+        max-width: 92%;
+        padding: 8px 16px;
+        font-size: 1rem;
+        line-height: 1.6;
+        text-align: center;
+        color: var(--navy);
+        background: #f6ebcb;
+        border: 1px dashed var(--gold);
+        border-radius: 14px;
+      }
+
+      /* لوحة محاكاة RFID (مخفية، بتظهر بالاختصار) */
+      .rfid-panel {
+        position: fixed;
+        left: 16px;
+        bottom: 16px;
+        z-index: 50;
+        width: 290px;
+        padding: 14px;
+        background: #ffffff;
+        color: var(--navy);
+        border: 2px solid var(--gold);
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(24, 39, 62, 0.25);
+        font-size: 1rem;
+      }
+
+      .rfid-panel[hidden] {
+        display: none;
+      }
+
+      .rfid-title {
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .rfid-panel label {
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .rfid-panel select {
+        display: block;
+        width: 100%;
+        margin-top: 4px;
+        padding: 6px 8px;
+        font-family: "Amiri", serif;
+        font-size: 1rem;
+        color: var(--navy);
+        background: #ffffff;
+        border: 1.5px solid var(--navy);
+        border-radius: 10px;
+      }
+
+      .rfid-actions {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+
+      .rfid-actions button {
+        padding: 6px 12px;
+        font-family: "Amiri", serif;
+        font-size: 0.95rem;
+        color: var(--navy);
+        background: #ffffff;
+        border: 1.5px solid var(--gold);
+        border-radius: 999px;
+        cursor: pointer;
+      }
+
+      .rfid-actions button.primary {
+        color: var(--beige);
+        background: var(--navy);
+        border-color: var(--navy);
+      }
+
+      .rfid-status {
+        margin-top: 8px;
+        min-height: 1.4em;
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <!-- على اليمين: بوصلة -->
+      <div class="brand">
+        <img src="logo.jpg" alt="شعار بوصلة" />
+        <span class="brand-name">بوصلة</span>
+      </div>
+
+      <!-- في النص: السلوجان -->
+      <p
+        class="header-slogan"
+        style="font-family: ARABIC TYPESETTING; font-weight: bold"
+      >
+        وجهتك كتاب، ودليلك بوصلة
+      </p>
+      <!-- على الشمال: شعارات الجامعة -->
+      <div class="partners">
+        <img src="lib.jpg" alt="قسم المكتبات والوثائق والمعلومات" />
+        <img src="art.jpg" alt="كلية الآداب - جامعة القاهرة" />
+        <img src="cu.jpg" alt="جامعة القاهرة" />
+      </div>
+    </header>
+
+    <main class="hero">
+      <img class="hero-logo" src="logo.jpg" alt="شعار بوصلة" />
+      <h1>أهلًا بيك في بوصلة</h1>
+
+      <!-- الشات بوت: الفقاعات فوق وخانة الكتابة تحتها -->
+      <div class="chat">
+        <div class="chat-log" id="chatLog"></div>
+
+        <div class="chat-box">
+          <input type="text" id="bookInput" placeholder="اكتب اسم الكتاب هنا" />
+          <button type="button" id="searchBtn">ابحث</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- لوحة محاكاة RFID: مخفية وبتظهر بالاختصار Ctrl + Alt + R -->
+    <div class="rfid-panel" id="rfidPanel" hidden>
+      <div class="rfid-title">لوحة الموظف: محاكاة RFID</div>
+      <label
+        >الكتاب
+        <select id="rfidBook"></select
+      ></label>
+      <label
+        >الدولاب الجديد
+        <select id="rfidCabinet"></select
+      ></label>
+      <label
+        >الرف الجديد
+        <select id="rfidTier"></select
+      ></label>
+      <div class="rfid-actions">
+        <button type="button" class="primary" id="rfidMove">نقل الكتاب</button>
+        <button type="button" id="rfidReset">إرجاع الأماكن</button>
+        <button type="button" id="rfidClose">إغلاق</button>
+      </div>
+      <div class="rfid-status" id="rfidStatus"></div>
+    </div>
+
+    <script>
+      // الدواليب: اسم كل دولاب وتصنيفه
+      const cabinets = {
+        1: { label: "الأول", name: "الأدب العربي" },
+        2: { label: "الثاني", name: "علم المكتبات والمعلومات" },
+        3: { label: "الثالث", name: "التاريخ والمعارف العامة" },
+      };
+
+      // أرقام الرفوف جوه الدولاب (الرف الأول هو الأعلى)
+      const tierNames = ["", "الأول", "الثاني", "الثالث"];
+
+      // بيانات المكتبة التجريبية: 5 كتب في 3 دواليب (مع رقم الرف ورقم التصنيف)
+      const books = [
+        { title: "قصر الشوق", cabinet: 1, tier: 1, call: "892.736 / MAH" },
+        { title: "الأيام", cabinet: 1, tier: 2, call: "892.736 / HUS" },
+        { title: "مكتبات تحت التهديد", cabinet: 2, tier: 3, call: "020 / MAK" },
+        {
+          title: "مدخل إلى علم المكتبات",
+          cabinet: 2,
+          tier: 1,
+          call: "020 / MAD",
+        },
+        { title: "أطلانتس", cabinet: 3, tier: 2, call: "001.9 / ATL" },
+      ];
+
+      // خطوات الوصول للكتاب من بوابة الدخول
+      function stepsFor(book) {
+        const start = "ابدأ من بوابة الدخول واتجه إلى الأمام في الممر الرئيسي.";
+        const tierText = "الرف " + tierNames[book.tier];
+
+        if (book.cabinet === 1) {
+          return [
+            start,
+            "ستمر بديسك أمين المكتبة على يسارك.",
+            "بعد الديسك مباشرة ستجد الدولاب الأول على يسارك.",
+            "ستجد الكتاب في " + tierText + " من هذا الدولاب.",
+          ];
+        }
+
+        if (book.cabinet === 2) {
+          return [
+            start,
+            "ستمر بديسك أمين المكتبة على يسارك.",
+            "واصل السير بعد الدولاب الأول حتى تصل إلى الدولاب الثاني على يسارك.",
+            "ستجد الكتاب في " + tierText + " من هذا الدولاب.",
+          ];
+        }
+
+        return [
+          start,
+          "ستمر بالديسك والدولابين الأول والثاني على يسارك.",
+          "واصل السير حتى نهاية الممر.",
+          "ستجد الدولاب الثالث أمامك، وستجد الكتاب في " +
+            tierText +
+            " من هذا الدولاب.",
+        ];
+      }
+
+      const input = document.getElementById("bookInput");
+      const button = document.getElementById("searchBtn");
+      const chatLog = document.getElementById("chatLog");
+
+      // بيوحّد شكل الحروف عشان البحث ما يتأثرش بالتشكيل أو الهمزات
+      function normalize(text) {
+        return text
+          .replace(/[\u064B-\u0652]/g, "")
+          .replace(/[أإآ]/g, "ا")
+          .replace(/ة/g, "ه")
+          .replace(/ى/g, "ي")
+          .replace(/\s+/g, " ")
+          .trim()
+          .toLowerCase();
+      }
+
+      // دالة صغيرة بتعمل عنصر في الصفحة (نوعه + اسم الكلاس + النص)
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text) node.textContent = text;
+        return node;
+      }
+
+      // الوقت اللي بيظهر تحت الفقاعة
+      function timeNow() {
+        return new Date().toLocaleTimeString("en-US", {
+          hour: "numeric",
+          minute: "2-digit",
+        });
+      }
+
+      // بيضيف فقاعة في المحادثة (who: "user" للطالب، "bot" لبوصلة)
+      function addMessage(who, content) {
+        const row = el("div", "msg " + who);
+        const body = el("div", "msg-body");
+        const bubble = el("div", "bubble");
+
+        if (typeof content === "string") {
+          bubble.textContent = content;
+        } else {
+          bubble.appendChild(content);
+        }
+
+        body.appendChild(bubble);
+        body.appendChild(el("div", "time", timeNow()));
+        row.appendChild(body);
+
+        // لوجو بوصلة الصغير جنب ردود البوت
+        if (who === "bot") {
+          const avatar = el("img", "avatar");
+          avatar.src = "logo.jpg";
+          avatar.alt = "";
+          row.appendChild(avatar);
+        }
+
+        chatLog.appendChild(row);
+        window.scrollTo({
+          top: document.body.scrollHeight,
+          behavior: "smooth",
+        });
+      }
+
+      // النص اللي هيتقرأ بالصوت (من غير أيقونات)
+      function answerText(book) {
+        const info = cabinets[book.cabinet];
+        let text =
+          "تم العثور على الكتاب. مكان الكتاب " +
+          book.title +
+          ": الدولاب " +
+          info.label +
+          "، قسم " +
+          info.name +
+          "، الرف " +
+          tierNames[book.tier] +
+          ". رقم التصنيف " +
+          book.call.replace("/", "،") +
+          ". اتبع التعليمات التالية للوصول إليه. ";
+        stepsFor(book).forEach(function (step, i) {
+          text += "الخطوة " + (i + 1) + ": " + step + " ";
+        });
+        return text;
+      }
+
+      // الزرار اللي بيشغّل الصوت وبيوقفه
+      let speakingBtn = null;
+
+      // الصوت اللي الموظف اختاره (بيتحفظ في المتصفح لو أمكن)
+      let chosenVoiceName = "";
+      try {
+        chosenVoiceName = localStorage.getItem("boslaVoice") || "";
+      } catch (e) {
+        chosenVoiceName = "";
+      }
+
+      // نبرة وسرعة الصوت (بيتحفظوا في المتصفح لو أمكن)
+      let voicePitch = 1.2;
+      let voiceRate = 0.95;
+      try {
+        voicePitch = parseFloat(localStorage.getItem("boslaPitch")) || 1.2;
+        voiceRate = parseFloat(localStorage.getItem("boslaRate")) || 0.95;
+      } catch (e) {}
+
+      function applyVoiceSettings(utterance) {
+        utterance.pitch = voicePitch;
+        utterance.rate = voiceRate;
+      }
+
+      function pickArabicVoice() {
+        const voices = window.speechSynthesis.getVoices();
+
+        if (chosenVoiceName) {
+          const chosen = voices.find(function (v) {
+            return v.name === chosenVoiceName;
+          });
+          if (chosen) return chosen;
+        }
+
+        return (
+          voices.find(function (v) {
+            return v.lang === "ar-EG";
+          }) ||
+          voices.find(function (v) {
+            return v.lang.toLowerCase().startsWith("ar");
+          }) ||
+          null
+        );
+      }
+
+      function makeSpeakButton(text) {
+        const btn = el("button", "speak-btn");
+        btn.type = "button";
+        btn.title = "استمع للإجابة";
+        btn.setAttribute("aria-label", "استمع للإجابة");
+        btn.innerHTML =
+          '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon>' +
+          '<path d="M15.5 8.5a5 5 0 0 1 0 7"></path>' +
+          '<path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>';
+
+        btn.addEventListener("click", function () {
+          if (!("speechSynthesis" in window)) {
+            alert("المتصفح ده مش بيدعم القراءة الصوتية.");
+            return;
+          }
+
+          const synth = window.speechSynthesis;
+          const wasThis = speakingBtn === btn;
+
+          // لو في صوت شغال: نوقفه (ولو كان من نفس الزرار نكتفي بالإيقاف)
+          synth.cancel();
+          if (speakingBtn) {
+            speakingBtn.classList.remove("speaking");
+            speakingBtn = null;
+          }
+          if (wasThis) return;
+
+          const voice = pickArabicVoice();
+
+          const utterance = new SpeechSynthesisUtterance(text);
+          if (voice) {
+            utterance.voice = voice;
+            utterance.lang = voice.lang;
+          } else {
+            // مفيش صوت عربي ظاهر: نخلّي المتصفح يحاول بنفسه باللغة العربية
+            utterance.lang = "ar-EG";
+          }
+          applyVoiceSettings(utterance);
+
+          function done() {
+            btn.classList.remove("speaking");
+            if (speakingBtn === btn) speakingBtn = null;
+          }
+          utterance.onend = done;
+          utterance.onerror = done;
+
+          speakingBtn = btn;
+          btn.classList.add("speaking");
+          synth.speak(utterance);
+        });
+
+        return btn;
+      }
+
+      // ===== الخريطة 3D المائلة (isometric) =====
+      const COS = Math.cos(Math.PI / 6);
+      const SIN = 0.5;
+      const CAB_H = 44;
+      const TIERS = 3;
+
+      // الدولاب 1 و2 على يسار الممر، والدولاب 3 في نص آخر الممر
+      const cabinetBoxes = {
+        1: { x: 112, y: 176, w: 28, h: 60, front: "east" },
+        2: { x: 112, y: 108, w: 28, h: 60, front: "east" },
+        3: { x: 110, y: 12, w: 140, h: 28, front: "south" },
+      };
+
+      // نقطة البداية: عند بوابة الدخول
+      const START = [180, 300];
+
+      // مشي كل خطوة من الأربع (الرابعة وقفة من غير حركة)
+      const walkSteps = {
+        1: [
+          [[180, 274]],
+          [[180, 238]],
+          [
+            [180, 206],
+            [148, 206],
+          ],
+          [],
+        ],
+        2: [
+          [[180, 274]],
+          [[180, 238]],
+          [
+            [180, 138],
+            [148, 138],
+          ],
+          [],
+        ],
+        3: [[[180, 274]], [[180, 100]], [[180, 54]], []],
+      };
+
+      const BOOK_COLORS = [
+        "#8C2F39",
+        "#1F4E5F",
+        "#C89B3C",
+        "#2E5339",
+        "#5B3A6B",
+        "#B5651D",
+        "#3B5B92",
+        "#A63D2F",
+        "#4A4E69",
+        "#D4A373",
+        "#6B705C",
+        "#9C6644",
+      ];
+
+      // الكاميرا: بتبص من الجنوب الشرقي (الممر بيطلع لفوق ناحية الشمال)
+      function iso(x, y, z) {
+        return [(x - y) * COS, (x + y) * SIN - (z || 0)];
+      }
+
+      function r1(v) {
+        return Math.round(v * 10) / 10;
+      }
+
+      // أرقام عشوائية ثابتة (عشان شكل الكتب ما يتغيرش كل مرة)
+      function seededRandom(seed) {
+        let a = seed;
+        return function () {
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function sleep(ms) {
+        return new Promise(function (resolve) {
+          setTimeout(resolve, ms);
+        });
+      }
+
+      // بيحرّك قيمة من 0 لـ 1 على مدة معينة
+      function tween(duration, onFrame) {
+        return new Promise(function (resolve) {
+          const t0 = performance.now();
+          function frame(now) {
+            const t = Math.min(1, (now - t0) / duration);
+            onFrame(t);
+            if (t < 1) {
+              requestAnimationFrame(frame);
+            } else {
+              resolve();
+            }
+          }
+          requestAnimationFrame(frame);
+        });
+      }
+
+      function buildMap(cabinetNumber, tierNumber, stepRows) {
+        const pts = []; // كل النقط عشان نحسب حجم الرسمة
+
+        function pr(x, y, z) {
+          const p = iso(x, y, z);
+          pts.push(p);
+          return p;
+        }
+
+        function polygon(corners, fill, stroke) {
+          const str = corners
+            .map(function (c) {
+              return pr(c[0], c[1], c[2]).map(r1).join(",");
+            })
+            .join(" ");
+          return (
+            '<polygon points="' +
+            str +
+            '" fill="' +
+            fill +
+            '" stroke="' +
+            (stroke || "none") +
+            '" stroke-width="1" stroke-linejoin="round"></polygon>'
+          );
+        }
+
+        function line(a, b, color) {
+          const p1 = pr(a[0], a[1], a[2]);
+          const p2 = pr(b[0], b[1], b[2]);
+          return (
+            '<line x1="' +
+            r1(p1[0]) +
+            '" y1="' +
+            r1(p1[1]) +
+            '" x2="' +
+            r1(p2[0]) +
+            '" y2="' +
+            r1(p2[1]) +
+            '" stroke="' +
+            color +
+            '" stroke-width="1.5"></line>'
+          );
+        }
+
+        // مجسم (مكعب): الوش الشرقي + الجنوبي + السطح (دي الأوشّ اللي الكاميرا شايفاها)
+        function cuboid(x, y, w, h, z0, z1, c) {
+          let out = "";
+          out += polygon(
+            [
+              [x + w, y, z0],
+              [x + w, y + h, z0],
+              [x + w, y + h, z1],
+              [x + w, y, z1],
+            ],
+            c.east,
+            c.edge,
+          );
+          out += polygon(
+            [
+              [x, y + h, z0],
+              [x + w, y + h, z0],
+              [x + w, y + h, z1],
+              [x, y + h, z1],
+            ],
+            c.south,
+            c.edge,
+          );
+          out += polygon(
+            [
+              [x, y, z1],
+              [x + w, y, z1],
+              [x + w, y + h, z1],
+              [x, y + h, z1],
+            ],
+            c.top,
+            c.edge,
+          );
+          return out;
+        }
+
+        // كلام واقف فوق الحاجة (زي اسم الدولاب)
+        function label(text, p, bg, color, size) {
+          const w = text.length * size * 0.6 + 20;
+          const h = size + 10;
+          pts.push([p[0] - w / 2, p[1] - size - 4], [p[0] + w / 2, p[1] + 6]);
+          return (
+            '<g><rect x="' +
+            r1(p[0] - w / 2) +
+            '" y="' +
+            r1(p[1] - size - 4) +
+            '" width="' +
+            r1(w) +
+            '" height="' +
+            h +
+            '" rx="' +
+            h / 2 +
+            '" fill="' +
+            bg +
+            '" stroke="#18273E" stroke-width="1"></rect>' +
+            '<text x="' +
+            r1(p[0]) +
+            '" y="' +
+            r1(p[1] + 1) +
+            '" text-anchor="middle" font-size="' +
+            size +
+            '" font-weight="bold" fill="' +
+            color +
+            '">' +
+            text +
+            "</text></g>"
+          );
+        }
+
+        const wood = {
+          east: "#8B5A36",
+          south: "#74492B",
+          top: "#A8754B",
+          edge: "#4B2F1B",
+        };
+        const goldWood = {
+          east: "#D1A24A",
+          south: "#B8892F",
+          top: "#EBCB85",
+          edge: "#7A5A17",
+        };
+        const navy = {
+          east: "#2A3F5F",
+          south: "#18273E",
+          top: "#3A5278",
+          edge: "#0F1A2B",
+        };
+        const cream = {
+          east: "#F2EDE2",
+          south: "#D9D2C3",
+          top: "#F7F3EA",
+          edge: "#A89E88",
+        };
+
+        // نافذة على الحيطة (plane: "north" أو "west")
+        function windowOn(plane, a0, a1, z0, z1) {
+          function P(a, z) {
+            return plane === "north" ? [a, 0, z] : [60, a, z];
+          }
+          const mid = (a0 + a1) / 2;
+          const zm = (z0 + z1) / 2;
+          let out = polygon(
+            [P(a0, z0), P(a1, z0), P(a1, z1), P(a0, z1)],
+            "#8B5A36",
+            "#4B2F1B",
+          );
+          out += polygon(
+            [
+              P(a0 + 3, z0 + 3),
+              P(a1 - 3, z0 + 3),
+              P(a1 - 3, z1 - 3),
+              P(a0 + 3, z1 - 3),
+            ],
+            "#DCEAF5",
+            "#8B5A36",
+          );
+          out += line(P(mid, z0 + 3), P(mid, z1 - 3), "#8B5A36");
+          out += line(P(a0 + 3, zm), P(a1 - 3, zm), "#8B5A36");
+          return out;
+        }
+
+        // دولاب كتب حقيقي: إطار خشب + 3 رفوف + كتب ملونة على الواجهة
+        // (الرف رقم 1 هو الأعلى). لو الدولاب هو المطلوب بنظلل الرف المطلوب.
+        function cabinet(n, colors, highlightTier) {
+          const b = cabinetBoxes[n];
+          const H = CAB_H;
+          const isEast = b.front === "east";
+          const L = isEast ? b.h : b.w;
+          const rnd = seededRandom(n * 97 + 13);
+
+          function fp(u, z) {
+            return isEast ? [b.x + b.w, b.y + u, z] : [b.x + u, b.y + b.h, z];
+          }
+
+          let out = cuboid(b.x, b.y, b.w, b.h, 0, H, colors);
+
+          const m = 2.5;
+          const bt = 1.6;
+          out += polygon(
+            [fp(m, m), fp(L - m, m), fp(L - m, H - m), fp(m, H - m)],
+            "#3E2A1B",
+            "none",
+          );
+
+          const tierH = (H - 2 * m) / TIERS;
+          let highlight = "";
+
+          for (let t = 0; t < TIERS; t++) {
+            const zb = m + t * tierH + bt;
+            const zt = m + (t + 1) * tierH;
+            const avail = zt - zb;
+            let u = m + 1;
+            while (u < L - m - 4) {
+              const w = 2 + rnd() * 3.2;
+              if (rnd() < 0.08) {
+                u += w;
+                continue;
+              }
+              const bh = avail * (0.72 + rnd() * 0.25);
+              const color = BOOK_COLORS[Math.floor(rnd() * BOOK_COLORS.length)];
+              out += polygon(
+                [fp(u, zb), fp(u + w, zb), fp(u + w, zb + bh), fp(u, zb + bh)],
+                color,
+                "rgba(0,0,0,0.35)",
+              );
+              u += w;
+            }
+            out += polygon(
+              [fp(m, zb - bt), fp(L - m, zb - bt), fp(L - m, zb), fp(m, zb)],
+              "#B07F55",
+              "none",
+            );
+
+            // الرف رقم 1 هو الأعلى: t = TIERS - tier
+            if (highlightTier && t === TIERS - highlightTier) {
+              highlight = polygon(
+                [fp(m, zb - bt), fp(L - m, zb - bt), fp(L - m, zt), fp(m, zt)],
+                "rgba(200,155,60,0.5)",
+                "#C89B3C",
+              ).replace('stroke-width="1"', 'stroke-width="3"');
+            }
+          }
+
+          if (highlightTier) {
+            out += '<g class="tier-hl">' + highlight + "</g>";
+          }
+          return out;
+        }
+
+        // ديسك أمين المكتبة: عريض على جنب الممر وواجهته ناحية الممر
+        function deskParts() {
+          const H = 26;
+          let out = cuboid(104, 244, 36, 60, 0, H, cream);
+          const seg = (60 - 10) / 3;
+          for (let k = 0; k < 3; k++) {
+            const ya = 244 + 5 + k * seg + 1.5;
+            const yb = 244 + 5 + (k + 1) * seg - 1.5;
+            out += polygon(
+              [
+                [140, ya, 4],
+                [140, yb, 4],
+                [140, yb, H - 4],
+                [140, ya, H - 4],
+              ],
+              "#E6DECC",
+              "#A89E88",
+            );
+            out += line(
+              [140, (ya + yb) / 2 - 4, H / 2],
+              [140, (ya + yb) / 2 + 4, H / 2],
+              "#C89B3C",
+            );
+          }
+          out += cuboid(102, 242, 40, 64, H, H + 3, wood);
+          out += polygon(
+            [
+              [132, 271, H + 3],
+              [132, 275, H + 3],
+              [132, 275, H + 10],
+              [132, 271, H + 10],
+            ],
+            "#555C66",
+            "none",
+          );
+          out += polygon(
+            [
+              [132, 258, H + 10],
+              [132, 288, H + 10],
+              [132, 288, H + 30],
+              [132, 258, H + 30],
+            ],
+            "#18273E",
+            "#0F1A2B",
+          );
+          out += polygon(
+            [
+              [132, 260, H + 12],
+              [132, 286, H + 12],
+              [132, 286, H + 28],
+              [132, 260, H + 28],
+            ],
+            "#9FC5E8",
+            "none",
+          );
+          out += cuboid(110, 288, 12, 12, H + 3, H + 7, {
+            east: "#8C2F39",
+            south: "#6E2330",
+            top: "#A63D4B",
+            edge: "#4B1620",
+          });
+          out += cuboid(111, 289, 10, 10, H + 7, H + 10, {
+            east: "#1F4E5F",
+            south: "#163A47",
+            top: "#2B6A80",
+            edge: "#0E2630",
+          });
+          return out;
+        }
+
+        // ترابيزة قراءة
+        function tableParts(x, y) {
+          const w = 40;
+          const h = 40;
+          let out = "";
+          out += cuboid(x + 2, y + 2, 3, 3, 0, 20, wood);
+          out += cuboid(x + w - 5, y + 2, 3, 3, 0, 20, wood);
+          out += cuboid(x + 2, y + h - 5, 3, 3, 0, 20, wood);
+          out += cuboid(x + w - 5, y + h - 5, 3, 3, 0, 20, wood);
+          out += cuboid(x, y, w, h, 20, 23, {
+            east: "#A8754B",
+            south: "#8B5A36",
+            top: "#C79566",
+            edge: "#4B2F1B",
+          });
+          out += cuboid(x + 10, y + 12, 12, 9, 23, 26, {
+            east: "#3B5B92",
+            south: "#2B456F",
+            top: "#5073B0",
+            edge: "#1A2B47",
+          });
+          return out;
+        }
+
+        let svg = "";
+
+        // الحيطان (الشمالية والغربية) والشبابيك
+        svg += polygon(
+          [
+            [60, 0, 0],
+            [300, 0, 0],
+            [300, 0, 110],
+            [60, 0, 110],
+          ],
+          "#F1ECDF",
+          "#D9D2C3",
+        );
+        svg += polygon(
+          [
+            [60, 0, 0],
+            [60, 330, 0],
+            [60, 330, 110],
+            [60, 0, 110],
+          ],
+          "#E4DDCB",
+          "#D9D2C3",
+        );
+        svg += polygon(
+          [
+            [60, 0, 0],
+            [300, 0, 0],
+            [300, 0, 7],
+            [60, 0, 7],
+          ],
+          "#CFC5B0",
+          "none",
+        );
+        svg += polygon(
+          [
+            [60, 0, 0],
+            [60, 330, 0],
+            [60, 330, 7],
+            [60, 0, 7],
+          ],
+          "#C2B79F",
+          "none",
+        );
+        [
+          [76, 120],
+          [158, 202],
+          [240, 284],
+        ].forEach(function (w) {
+          svg += windowOn("north", w[0], w[1], 50, 100);
+        });
+        [
+          [30, 80],
+          [120, 170],
+          [210, 260],
+        ].forEach(function (w) {
+          svg += windowOn("west", w[0], w[1], 50, 100);
+        });
+
+        // الأرضية وسمكها
+        svg += polygon(
+          [
+            [300, 0, 0],
+            [300, 330, 0],
+            [300, 330, -10],
+            [300, 0, -10],
+          ],
+          "#CDBFA0",
+          "#B8AA8A",
+        );
+        svg += polygon(
+          [
+            [60, 330, 0],
+            [300, 330, 0],
+            [300, 330, -10],
+            [60, 330, -10],
+          ],
+          "#BBAB8A",
+          "#A69877",
+        );
+        svg += polygon(
+          [
+            [60, 0, 0],
+            [300, 0, 0],
+            [300, 330, 0],
+            [60, 330, 0],
+          ],
+          "#E9DDC6",
+          "#D6C7A8",
+        );
+        for (let x = 75; x < 300; x += 15) {
+          svg += line([x, 0, 0], [x, 330, 0], "#DCCDAF");
+        }
+
+        // سجادة الممر وتحت البوابة
+        svg += polygon(
+          [
+            [150, 44, 0],
+            [210, 44, 0],
+            [210, 330, 0],
+            [150, 330, 0],
+          ],
+          "#C9D1DD",
+          "#8FA0B8",
+        );
+        svg += polygon(
+          [
+            [156, 306, 0],
+            [204, 306, 0],
+            [204, 322, 0],
+            [156, 322, 0],
+          ],
+          "#6F7A8C",
+          "none",
+        );
+
+        // الأثاث من الأبعد للأقرب، والدولاب المطلوب لونه ذهبي وبيلمع
+        const things = [
+          {
+            key: 3,
+            draw: function () {
+              return cabinet(
+                3,
+                cabinetNumber === 3 ? goldWood : wood,
+                cabinetNumber === 3 ? tierNumber : 0,
+              );
+            },
+          },
+          {
+            key: 2,
+            draw: function () {
+              return cabinet(
+                2,
+                cabinetNumber === 2 ? goldWood : wood,
+                cabinetNumber === 2 ? tierNumber : 0,
+              );
+            },
+          },
+          {
+            key: 1,
+            draw: function () {
+              return cabinet(
+                1,
+                cabinetNumber === 1 ? goldWood : wood,
+                cabinetNumber === 1 ? tierNumber : 0,
+              );
+            },
+          },
+          {
+            key: "t1",
+            draw: function () {
+              return tableParts(236, 70);
+            },
+          },
+          { key: "desk", draw: deskParts },
+          {
+            key: "t3",
+            draw: function () {
+              return tableParts(236, 135);
+            },
+          },
+          {
+            key: "t2",
+            draw: function () {
+              return tableParts(236, 205);
+            },
+          },
+        ];
+
+        things.forEach(function (item) {
+          const part = item.draw();
+          if (item.key === cabinetNumber) {
+            svg += '<g class="target-shelf">' + part + "</g>";
+          } else {
+            svg += part;
+          }
+        });
+
+        // بوابة الدخول
+        svg += cuboid(144, 318, 6, 8, 0, 48, navy);
+        svg += cuboid(210, 318, 6, 8, 0, 48, navy);
+        svg += cuboid(144, 318, 72, 8, 48, 54, navy);
+
+        // المسار والشخص اللي ماشي
+        const s0 = iso(START[0], START[1], 2);
+        pts.push(s0);
+        svg +=
+          '<polyline class="route-under" points="" fill="none" stroke="#18273E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"></polyline>';
+        svg +=
+          '<polyline class="route-line" points="" fill="none" stroke="#C89B3C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline>';
+        svg +=
+          '<circle class="walker" cx="' +
+          r1(s0[0]) +
+          '" cy="' +
+          r1(s0[1]) +
+          '" r="8" fill="#18273E" stroke="#C89B3C" stroke-width="3"></circle>';
+
+        // الكلام فوق كل حاجة
+        let pinPos = [0, 0];
+        [1, 2, 3].forEach(function (n) {
+          const b = cabinetBoxes[n];
+          const top = iso(b.x + b.w / 2, b.y + b.h / 2, CAB_H);
+          const lp = [top[0], top[1] - 12];
+          const isTarget = n === cabinetNumber;
+          svg += label(
+            "الدولاب " + n,
+            lp,
+            isTarget ? "#C89B3C" : "#FFFFFF",
+            "#18273E",
+            isTarget ? 15 : 13,
+          );
+          if (isTarget) pinPos = [lp[0], lp[1] - 24];
+        });
+
+        const deskTop = iso(122, 274, 62);
+        svg += label(
+          "ديسك أمين المكتبة",
+          [deskTop[0], deskTop[1] - 6],
+          "#FFFFFF",
+          "#18273E",
+          12,
+        );
+        const doorLabel = iso(180, 340, 0);
+        svg += label(
+          "بوابة الدخول",
+          [doorLabel[0], doorLabel[1] + 6],
+          "#FFFFFF",
+          "#18273E",
+          12,
+        );
+
+        // الدبوس اللي بيظهر في الآخر فوق الدولاب المطلوب
+        pts.push(
+          [pinPos[0] - 12, pinPos[1] - 26],
+          [pinPos[0] + 12, pinPos[1] + 4],
+        );
+        svg +=
+          '<g transform="translate(' +
+          r1(pinPos[0]) +
+          "," +
+          r1(pinPos[1]) +
+          ')">' +
+          '<g class="pin"><path d="M0,0 L-7,-14 A10,10 0 1,1 7,-14 Z" fill="#C89B3C" stroke="#18273E" stroke-width="2" stroke-linejoin="round"></path>' +
+          '<circle cx="0" cy="-20" r="3.5" fill="#18273E"></circle></g></g>';
+
+        // حجم الرسمة
+        let minX = 1e9,
+          maxX = -1e9,
+          minY = 1e9,
+          maxY = -1e9;
+        pts.forEach(function (p) {
+          if (p[0] < minX) minX = p[0];
+          if (p[0] > maxX) maxX = p[0];
+          if (p[1] < minY) minY = p[1];
+          if (p[1] > maxY) maxY = p[1];
+        });
+        const pad = 14;
+        const viewBox = [
+          r1(minX - pad),
+          r1(minY - pad),
+          r1(maxX - minX + pad * 2),
+          r1(maxY - minY + pad * 2),
+        ].join(" ");
+
+        const wrapper = el("div", "answer-map");
+        wrapper.innerHTML =
+          '<svg viewBox="' +
+          viewBox +
+          '" xmlns="http://www.w3.org/2000/svg" font-family="Amiri, serif" role="img" aria-label="خريطة المكتبة">' +
+          svg +
+          "</svg>";
+
+        const replay = el("button", "replay-btn", "إعادة");
+        replay.type = "button";
+        wrapper.appendChild(replay);
+
+        const route = wrapper.querySelector(".route-line");
+        const routeUnder = wrapper.querySelector(".route-under");
+        const walker = wrapper.querySelector(".walker");
+        const pinEl = wrapper.querySelector(".pin");
+        const targetEl = wrapper.querySelector(".target-shelf");
+        const tierEl = wrapper.querySelector(".tier-hl");
+
+        let trail = [START.slice()];
+        let pos = START.slice();
+        let token = 0;
+
+        // بيرسم المسار والشخص حسب مكانه دلوقتي
+        function draw() {
+          const str = trail
+            .concat([pos])
+            .map(function (q) {
+              return iso(q[0], q[1], 2).map(r1).join(",");
+            })
+            .join(" ");
+          route.setAttribute("points", str);
+          routeUnder.setAttribute("points", str);
+          const w = iso(pos[0], pos[1], 2);
+          walker.setAttribute("cx", r1(w[0]));
+          walker.setAttribute("cy", r1(w[1]));
+        }
+
+        // بيظلل الخطوة الشغالة في القايمة
+        function markStep(i) {
+          stepRows.forEach(function (row, idx) {
+            row.classList.remove("active");
+            row.classList.remove("done");
+            if (idx < i) row.classList.add("done");
+            if (idx === i) row.classList.add("active");
+          });
+        }
+
+        function reset() {
+          stepRows.forEach(function (row) {
+            row.classList.remove("active");
+            row.classList.remove("done");
+          });
+          targetEl.classList.remove("glow");
+          pinEl.classList.remove("show");
+          tierEl.classList.remove("show");
+          trail = [START.slice()];
+          pos = START.slice();
+          draw();
+        }
+
+        async function play() {
+          const my = ++token;
+          reset();
+
+          for (let i = 0; i < 4; i++) {
+            if (my !== token) return;
+            markStep(i);
+
+            const targets = walkSteps[cabinetNumber][i];
+            for (let k = 0; k < targets.length; k++) {
+              const from = pos.slice();
+              const to = targets[k];
+              const dist = Math.hypot(to[0] - from[0], to[1] - from[1]);
+
+              await tween(Math.max(300, dist * 12), function (t) {
+                pos = [
+                  from[0] + (to[0] - from[0]) * t,
+                  from[1] + (to[1] - from[1]) * t,
+                ];
+                draw();
+              });
+
+              if (my !== token) return;
+              trail.push(to.slice());
+            }
+
+            // آخر خطوة: الدولاب يلمع والرف المطلوب يتظلل والدبوس يظهر
+            if (i === 3) {
+              targetEl.classList.add("glow");
+              tierEl.classList.add("show");
+              pinEl.classList.add("show");
+            }
+
+            await sleep(700);
+          }
+        }
+
+        draw();
+        replay.addEventListener("click", play);
+
+        return { element: wrapper, play: play };
+      }
+
+      // بيبني إجابة بوصلة: تم العثور + مكان الدولاب والرف + رقم التصنيف + خطوات الوصول
+      function buildAnswer(book) {
+        const info = cabinets[book.cabinet];
+        const box = el("div", "answer");
+
+        // السطر الأول: العنوان + زرار السماعة
+        const head = el("div", "answer-head");
+        head.appendChild(el("div", "answer-title", "تم العثور على الكتاب"));
+        head.appendChild(makeSpeakButton(answerText(book)));
+        box.appendChild(head);
+
+        box.appendChild(
+          el(
+            "div",
+            "answer-place",
+            "📍 مكان الكتاب «" +
+              book.title +
+              "»: الدولاب " +
+              info.label +
+              " (" +
+              info.name +
+              ")، الرف " +
+              tierNames[book.tier],
+          ),
+        );
+
+        // رقم التصنيف (Call Number)
+        const callLine = el("div", "answer-call");
+        callLine.appendChild(el("span", "", "رقم التصنيف (Call Number): "));
+        callLine.appendChild(el("span", "callno", book.call));
+        box.appendChild(callLine);
+
+        box.appendChild(el("div", "answer-divider"));
+        box.appendChild(
+          el("div", "answer-sub", "اتبع التعليمات التالية للوصول إليه:"),
+        );
+
+        const stepRows = [];
+        stepsFor(book).forEach(function (text, i) {
+          const row = el("div", "step");
+          row.appendChild(el("span", "num", String(i + 1)));
+          row.appendChild(el("span", "", text));
+          box.appendChild(row);
+          stepRows.push(row);
+        });
+
+        // الخريطة تحت الخطوات، وبتبدأ تتحرك بعد لحظة
+        box.appendChild(el("div", "answer-divider"));
+        const mapObj = buildMap(book.cabinet, book.tier, stepRows);
+        box.appendChild(mapObj.element);
+        setTimeout(mapObj.play, 700);
+
+        return box;
+      }
+
+      // دالة البحث
+      function searchBook() {
+        const typed = input.value.trim();
+        const query = normalize(typed);
+
+        if (query === "") {
+          return;
+        }
+
+        // فقاعة سؤال الطالب
+        addMessage("user", typed);
+        input.value = "";
+
+        const found = books.find(function (book) {
+          return normalize(book.title).includes(query);
+        });
+
+        // فقاعة رد بوصلة
+        lastBook = found || null;
+
+        if (found) {
+          addMessage("bot", buildAnswer(found));
+        } else {
+          addMessage(
+            "bot",
+            "عذرًا، لم أعثر على كتاب بهذا الاسم. جرّب كتابة جزء من العنوان.",
+          );
+        }
+
+        input.focus();
+      }
+
+      // ===== محاكاة RFID (لوحة مخفية: Ctrl + Alt + R) =====
+      // آخر كتاب الطالب سأل عنه (عشان نحدّث إجابته لو اتنقل)
+      let lastBook = null;
+
+      // الأماكن الأصلية للكتب (عشان زرار "إرجاع الأماكن")
+      const originalPlaces = books.map(function (b) {
+        return { cabinet: b.cabinet, tier: b.tier };
+      });
+
+      const rfidPanel = document.getElementById("rfidPanel");
+      const rfidBook = document.getElementById("rfidBook");
+      const rfidCabinet = document.getElementById("rfidCabinet");
+      const rfidTier = document.getElementById("rfidTier");
+      const rfidStatus = document.getElementById("rfidStatus");
+      let rfidBusy = false;
+
+      function fillSelect(select, items) {
+        items.forEach(function (item) {
+          const option = el("option", "", item.text);
+          option.value = String(item.value);
+          select.appendChild(option);
+        });
+      }
+
+      fillSelect(
+        rfidBook,
+        books.map(function (b, i) {
+          return { value: i, text: b.title };
+        }),
+      );
+      fillSelect(
+        rfidCabinet,
+        [1, 2, 3].map(function (n) {
+          return {
+            value: n,
+            text: "الدولاب " + cabinets[n].label + " - " + cabinets[n].name,
+          };
+        }),
+      );
+      fillSelect(
+        rfidTier,
+        [1, 2, 3].map(function (n) {
+          return { value: n, text: "الرف " + tierNames[n] };
+        }),
+      );
+
+      // بيكتب مكان الكتاب كنص
+      function placeText(book) {
+        return (
+          "الدولاب " +
+          cabinets[book.cabinet].label +
+          "، الرف " +
+          tierNames[book.tier]
+        );
+      }
+
+      // بيظبط الاختيارات في اللوحة على مكان الكتاب الحالي
+      function syncPanel() {
+        const book = books[Number(rfidBook.value)];
+        rfidCabinet.value = String(book.cabinet);
+        rfidTier.value = String(book.tier);
+      }
+
+      // نقل الكتاب: القارئ بيرصد الحركة والمكان بيتحدث لوحده
+      function moveBook() {
+        if (rfidBusy) return;
+
+        const book = books[Number(rfidBook.value)];
+        const newCabinet = Number(rfidCabinet.value);
+        const newTier = Number(rfidTier.value);
+
+        if (book.cabinet === newCabinet && book.tier === newTier) {
+          rfidStatus.textContent = "الكتاب موجود بالفعل في هذا المكان.";
+          return;
+        }
+
+        rfidBusy = true;
+        rfidStatus.textContent = "جاري قراءة وسم RFID للكتاب...";
+
+        setTimeout(function () {
+          book.cabinet = newCabinet;
+          book.tier = newTier;
+
+          // (من غير أي رسالة في الشات) لو الطالب كان لسه بيسأل عن الكتاب ده،
+          // نعرض له الإجابة بمكانه الجديد
+          if (lastBook === book) {
+            addMessage("bot", buildAnswer(book));
+          }
+
+          rfidStatus.textContent = "";
+          rfidBusy = false;
+        }, 1200);
+      }
+
+      function resetPlaces() {
+        books.forEach(function (b, i) {
+          b.cabinet = originalPlaces[i].cabinet;
+          b.tier = originalPlaces[i].tier;
+        });
+        syncPanel();
+        rfidStatus.textContent = "";
+      }
+
+      function togglePanel() {
+        rfidPanel.hidden = !rfidPanel.hidden;
+        if (!rfidPanel.hidden) {
+          syncPanel();
+          rfidStatus.textContent = "";
+        }
+      }
+
+      rfidBook.addEventListener("change", syncPanel);
+      document.getElementById("rfidMove").addEventListener("click", moveBook);
+      document
+        .getElementById("rfidReset")
+        .addEventListener("click", resetPlaces);
+      document
+        .getElementById("rfidClose")
+        .addEventListener("click", function () {
+          rfidPanel.hidden = true;
+        });
+      syncPanel();
+
+      // الاختصار السري: Ctrl + Alt + R (بيشتغل حتى لو الكيبورد عربي)
+      document.addEventListener("keydown", function (event) {
+        if (event.ctrlKey && event.altKey && event.code === "KeyR") {
+          event.preventDefault();
+          togglePanel();
+        }
+        if (event.key === "Escape") {
+          rfidPanel.hidden = true;
+        }
+      });
+
+      // طريقة تانية لفتح اللوحة: 5 ضغطات سريعة على اللوجو الكبير
+      let logoClicks = 0;
+      let logoTimer = null;
+      document
+        .querySelector(".hero-logo")
+        .addEventListener("click", function () {
+          logoClicks++;
+          clearTimeout(logoTimer);
+          logoTimer = setTimeout(function () {
+            logoClicks = 0;
+          }, 2500);
+          if (logoClicks >= 5) {
+            logoClicks = 0;
+            togglePanel();
+          }
+        });
+
+      // لما تدوسي على الزرار أو تضغطي Enter
+      button.addEventListener("click", searchBook);
+      input.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          searchBook();
+        }
+      });
+    </script>
+  </body>
+</html>
